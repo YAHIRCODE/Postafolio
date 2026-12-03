@@ -6,7 +6,7 @@ export function Skills() {
     <section className="section section--ink section--compact" id="skills">
       <div className="section__intro">
         <div className="skills__title">
-          <SectionIndex tone="dark">05 / CAJA DE HERRAMIENTAS</SectionIndex>
+          <SectionIndex tone="dark">02 / CAJA DE HERRAMIENTAS</SectionIndex>
           <h2 className="h2 h2--sm">Skills</h2>
         </div>
         <p className="section__note section__note--sm section__note--narrow">

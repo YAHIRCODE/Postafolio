@@ -22,6 +22,27 @@ function ApiPreview() {
   )
 }
 
+function GeoPreview() {
+  return (
+    <div className="preview preview--blue" aria-hidden="true">
+      <div className="console">
+        <div className="console__file">
+          <span>easylunch / api v1</span>
+          <span className="console__status">200 OK</span>
+        </div>
+        <hr className="console__sep" />
+        <p className="console__request">GET /api/v1/rutas/hoy</p>
+        <pre className="console__json">{`{
+  "zona": "Norte",
+  "pedidos": 24,
+  "paradas": 6,
+  "estado": "en curso"
+}`}</pre>
+      </div>
+    </div>
+  )
+}
+
 function DashboardPreview() {
   return (
     <div className="preview preview--light" aria-hidden="true">
@@ -64,11 +85,13 @@ function DashboardPreview() {
   )
 }
 
+const previews = { api: ApiPreview, dashboard: DashboardPreview, geo: GeoPreview }
+
 function ProjectCard({ project }: { project: Project }) {
-  const repoLabel = project.repoUrl ? project.repoUrl.replace(/^https?:\/\//, '') : 'GitHub / [enlace del proyecto]'
+  const Preview = previews[project.preview]
   return (
     <article className="project">
-      {project.preview === 'api' ? <ApiPreview /> : <DashboardPreview />}
+      <Preview />
       <div className="project__meta">
         <span className="project__category">{project.category}</span>
         <span className="project__kind">PROYECTO REAL</span>
@@ -80,16 +103,14 @@ function ProjectCard({ project }: { project: Project }) {
           <Tag key={t}>{t}</Tag>
         ))}
       </div>
-      <a
-        className="project__link"
-        href={project.repoUrl || undefined}
-        target="_blank"
-        rel="noreferrer"
-        aria-disabled={!project.repoUrl}
-      >
-        {repoLabel}
-        <Icon name="arrow-up-right-dark" size={20} />
-      </a>
+      {project.repoUrl ? (
+        <a className="project__link" href={project.repoUrl} target="_blank" rel="noreferrer">
+          {project.repoUrl.replace(/^https:\/\/(www\.)?/, '')}
+          <Icon name="arrow-up-right-dark" size={20} />
+        </a>
+      ) : (
+        <p className="project__link project__link--muted">Repositorio privado</p>
+      )}
     </article>
   )
 }
@@ -99,11 +120,9 @@ export function Projects() {
     <section className="section section--paper" id="proyectos">
       <SectionIndex>01 / PROYECTOS DESTACADOS</SectionIndex>
       <div className="section__intro">
-        <h2 className="h2">proyectos destacados</h2>
+        <h2 className="h2">Proyectos destacados</h2>
         <p className="section__note section__note--sm">
-          Selección real de proyectos desarrollados.
-          <br />
-          Los enlaces y repositorios se pueden actualizar según la disponibilidad.
+          Sistemas reales que he construido o en los que participé, del backend a la app móvil.
         </p>
       </div>
       <div className="projects">

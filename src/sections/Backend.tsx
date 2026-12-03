@@ -20,15 +20,15 @@ const routes = [
 
 export function Backend() {
   return (
-    <section className="section section--ink">
+    <section className="section section--ink" id="especialidades">
       <div className="section__header">
-        <SectionIndex tone="dark">02 / BACKEND</SectionIndex>
+        <SectionIndex tone="dark">03 / BACKEND</SectionIndex>
         <p className="section__descriptor">LO QUE NO SE VE. LO QUE LO HACE POSIBLE.</p>
       </div>
 
       <div className="split">
         <div className="backend__focus">
-          <h2 className="h2 h2--lg">practicas de back-end</h2>
+          <h2 className="h2 h2--lg">Prácticas de backend</h2>
           <p className="backend__intro">
             Me enfoco en construir sistemas de gestión a medida para negocios, combinando backend, frontend y
             experiencias móviles.

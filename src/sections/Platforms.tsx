@@ -53,7 +53,7 @@ const platforms = [
     title: 'Aplicaciones Android',
     text: 'Experiencias móviles pensadas para tareas del día a día, con enfoque en Android y navegación táctil.',
     uses: ['Apps de gestión', 'Consulta y registro', 'Conexión con backend'],
-    tag: 'iOS / Android',
+    tag: 'Android / Kotlin',
     device: 'phone' as const,
   },
 ]
@@ -61,7 +61,7 @@ const platforms = [
 export function Platforms() {
   return (
     <section className="section section--mist section--tight-top">
-      <SectionIndex>04 / WEB + MÓVIL</SectionIndex>
+      <SectionIndex>05 / WEB + MÓVIL</SectionIndex>
       <div className="section__intro">
         <h2 className="h2">
           Sistemas de gestión,

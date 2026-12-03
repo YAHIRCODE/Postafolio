@@ -8,9 +8,9 @@ const principles = [
 
 export function Frontend() {
   return (
-    <section className="section section--mist" id="especialidades">
+    <section className="section section--mist">
       <div className="section__header">
-        <SectionIndex>03 / FRONTEND</SectionIndex>
+        <SectionIndex>04 / FRONTEND</SectionIndex>
         <p className="section__descriptor">DEL SISTEMA A LA EXPERIENCIA.</p>
       </div>
 
@@ -71,7 +71,7 @@ export function Frontend() {
             que se usan.
           </h2>
           <p className="focus__text">
-            Diseño interfaces pensadas para usarse en distintos dispositivos: paneles web, aplicaciones móviles y
+            Diseño y construyo interfaces pensadas para usarse en distintos dispositivos: paneles web, aplicaciones móviles y
             experiencias conectadas a datos.
           </p>
           <ul className="principles">

@@ -4,27 +4,14 @@ import { SectionIndex } from '../components/ui'
 export function About() {
   return (
     <section className="section section--mist about" id="sobre-mi">
-      <div className="about__card">
-        <div className="about__file">
-          <span>README.md</span>
-          <span>PERSONAL</span>
-        </div>
-        <p className="about__initials" aria-hidden="true">
-          {profile.initials}
-        </p>
-        <div className="about__profile">
-          <p className="about__name">{profile.name}</p>
-          <span className="about__role">EN FORMACIÓN</span>
-        </div>
+      <div className="about__head">
+        <SectionIndex>07 / SOBRE MÍ</SectionIndex>
+        <h2 className="h2 h2--about">
+          Desarrollador de sistemas de gestión a medida.
+        </h2>
       </div>
 
       <div className="about__body">
-        <SectionIndex>07 / SOBRE MÍ</SectionIndex>
-        <h2 className="h2 h2--about">
-          Desarrollador de sistemas
-          <br />
-          de gestión a medida.
-        </h2>
         <p className="about__text">
           Soy {profile.name} y me enfoco en desarrollar sistemas de gestión a medida para negocios. Me interesa
           construir soluciones que combinen backend, frontend y experiencias móviles.

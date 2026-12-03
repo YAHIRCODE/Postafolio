@@ -8,6 +8,8 @@ export const profile = {
   role: 'DESARROLLADOR EN FORMACIÓN',
   email: 'hernandezgonzalezluisyahir16@gmail.com',
   cvUrl: '/cv.pdf', // coloca tu CV en public/cv.pdf
+  /** Pon tu foto en public/ (p. ej. public/foto.jpg) y escribe aquí '/foto.jpg'. Vacío = se muestran las iniciales. */
+  photo: '',
   intro:
     'Desarrollo sistemas completos para negocios: backend, panel web y app móvil. He construido dos sistemas reales: uno para una tienda de abarrotes (ventas, inventario, corte de caja y deudas) y otro de seguimiento de técnicos en campo. Me siento más fuerte en backend y busco mi primera experiencia profesional en equipo.',
 }
@@ -20,37 +22,48 @@ export const socials = [
     url: 'https://www.linkedin.com/in/luis-yahir-hernandez-gonzalez-a9bb5a2a0',
     icon: 'linkedin',
   },
-  // Cambia `url` y `label` cuando tengas otra red que mostrar.
-  { name: 'Otra red', label: '[añade aquí tu enlace]', url: '', icon: 'at-sign' },
-] as const
+  // Para mostrar otra red, rellena `url` y `label` (con `url` vacío no aparece).
+  { name: 'Otra red', label: '', url: '', icon: 'at-sign' },
+].filter((s) => s.url)
 
 export type Project = {
   category: string
   name: string
   description: string
   stack: string[]
-  /** Deja vacío hasta que el repositorio sea público. */
+  /** Vacío = no se muestra enlace (p. ej. repositorio privado). */
   repoUrl: string
-  preview: 'api' | 'dashboard'
+  preview: 'api' | 'dashboard' | 'geo'
 }
 
+// El orden de esta lista es el orden en la página.
 export const projects: Project[] = [
+  {
+    category: 'SEGUIMIENTO DE TÉCNICOS',
+    name: 'Dipag',
+    description:
+      'Sistema de seguimiento de técnicos en campo: servicios asignados, estado de cada técnico y reportes para la operación.',
+    stack: ['NestJS', 'TypeScript', 'Linux', 'Git'],
+    repoUrl: '',
+    preview: 'dashboard',
+  },
   {
     category: 'SISTEMA DE GESTIÓN',
     name: 'Abarrotes Katy',
     description:
       'Sistema de gestión para una tienda de abarrotes: ventas, inventario, corte de caja, deudas de clientes y proveedores, API, panel web y app Android.',
     stack: ['Laravel', 'PHP', 'MySQL', 'React', 'Kotlin'],
-    repoUrl: '',
+    repoUrl: 'https://github.com/YAHIRCODE/grocery_store_v2',
     preview: 'api',
   },
   {
-    category: 'SEGUIMIENTO DE TÉCNICOS',
-    name: 'Dipag',
-    description: 'Sistema de seguimiento de técnicos en campo.',
-    stack: ['NestJS', 'TypeScript', 'Linux', 'Git'],
-    repoUrl: '',
-    preview: 'dashboard',
+    category: 'PEDIDOS Y REPARTO · EN EQUIPO',
+    name: 'EasyLunch',
+    description:
+      'Plataforma de pedidos de comida para empresas con rutas de reparto por zonas. Hice el backend (API en Laravel con PostGIS), el panel web y el despliegue con Docker.',
+    stack: ['Laravel', 'PostgreSQL', 'PostGIS', 'Next.js', 'Docker'],
+    repoUrl: 'https://github.com/YAHIRCODE/EasyFood-Project',
+    preview: 'geo',
   },
 ]
 

@@ -3,6 +3,7 @@ import { Icon, SectionIndex } from '../components/ui'
 
 const navLinks = [
   { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Especialidades', href: '#especialidades' },
   { label: 'Sobre mí', href: '#sobre-mi' },
 ]
@@ -31,6 +32,7 @@ export function Hero() {
       </nav>
 
       <div className="hero__intro">
+        <div className="hero__text">
         <SectionIndex tone="dark">{profile.role}</SectionIndex>
         <h1 className="hero__title">
           <span className="hero__mono">Developer Software</span>
@@ -50,6 +52,25 @@ export function Hero() {
             <Icon name="arrow-up-right-light" size={18} />
           </a>
         </div>
+        </div>
+
+        <figure className="profile-card">
+          <figcaption className="profile-card__file">
+            <span>README.md</span>
+            <span>PERSONAL</span>
+          </figcaption>
+          {profile.photo ? (
+            <img className="profile-card__photo" src={profile.photo} alt={`Foto de ${profile.name}`} />
+          ) : (
+            <p className="profile-card__initials" aria-hidden="true">
+              {profile.initials}
+            </p>
+          )}
+          <div className="profile-card__profile">
+            <p className="profile-card__name">{profile.name}</p>
+            <span className="profile-card__role">EN FORMACIÓN</span>
+          </div>
+        </figure>
       </div>
 
       <ul className="hero__areas">

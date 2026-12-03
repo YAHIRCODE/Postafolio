@@ -1,6 +1,8 @@
 import { profile } from '../data/portfolio'
 import { Icon } from '../components/ui'
 
+const year = new Date().getFullYear()
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -13,8 +15,10 @@ export function Footer() {
         </a>
       </div>
       <div className="footer__bottom">
-        <p className="footer__copy">© 2027 {profile.name} · PORTAFOLIO PERSONAL</p>
-        <p>Proyectos de ejemplo · Enlaces y datos personalizables</p>
+        <p className="footer__copy">
+          © {year} {profile.name} · PORTAFOLIO PERSONAL
+        </p>
+        <p>Hecho con React + TypeScript</p>
       </div>
     </footer>
   )

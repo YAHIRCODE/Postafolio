@@ -317,11 +317,71 @@ a[aria-disabled='true'] {
 
 .hero__intro {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  padding-top: 76px;
+  padding-bottom: 64px;
+}
+
+.hero__text {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
-  padding-top: 76px;
-  padding-bottom: 64px;
+  min-width: 0;
+}
+
+/* Tarjeta de perfil (foto o iniciales) */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: 410px;
+  min-height: 440px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--sky);
+  color: var(--navy);
+}
+.profile-card__file {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--blue);
+}
+.profile-card__initials {
+  font-family: var(--font-mono);
+  font-size: 112px;
+  letter-spacing: -10px;
+  text-align: center;
+  color: var(--blue);
+}
+.profile-card__photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.profile-card__profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.profile-card__name {
+  font-size: 20px;
+  font-weight: 600;
+}
+.profile-card__role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .hero__title {
@@ -375,7 +435,7 @@ a[aria-disabled='true'] {
 /* ---------- Proyectos ---------- */
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   align-items: start;
 }
@@ -400,6 +460,17 @@ a[aria-disabled='true'] {
 }
 .preview--light {
   background: var(--sky);
+}
+.preview--blue {
+  background: var(--blue);
+}
+.preview--blue .console__file,
+.preview--blue .console__request,
+.preview--blue .console__status {
+  color: var(--sky);
+}
+.preview--blue .console__sep {
+  background: var(--accent-light);
 }
 
 .console {
@@ -469,8 +540,15 @@ a[aria-disabled='true'] {
   font-size: 13px;
   font-weight: 600;
 }
-.project__link:not([aria-disabled='true']):hover {
+a.project__link:hover {
   color: var(--blue);
+}
+.project__link--muted {
+  font-weight: 400;
+  color: var(--muted);
+}
+.project__meta {
+  gap: 12px;
 }
 
 /* ---------- Mock de aplicación (proyectos + frontend) ---------- */
@@ -642,7 +720,7 @@ a[aria-disabled='true'] {
 }
 
 /* ---------- Frontend ---------- */
-.section--mist#especialidades {
+.section--mist:has(.showcase) {
   gap: 44px;
 }
 
@@ -1027,46 +1105,12 @@ a[aria-disabled='true'] {
   align-items: flex-start;
   gap: 88px;
 }
-.about__card {
+.about__head {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: 410px;
-  height: 350px;
+  gap: 26px;
+  width: 520px;
   flex-shrink: 0;
-  padding: 28px;
-  border-radius: 16px;
-  background: var(--sky);
-}
-.about__file {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--blue);
-}
-.about__initials {
-  font-family: var(--font-mono);
-  font-size: 112px;
-  letter-spacing: -10px;
-  text-align: center;
-  color: var(--blue);
-}
-.about__profile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.about__name {
-  font-size: 20px;
-  font-weight: 600;
-}
-.about__role {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--muted);
-  white-space: nowrap;
 }
 .about__body {
   display: flex;
@@ -1241,8 +1285,19 @@ a[aria-disabled='true'] {
   .contact__invite {
     width: 100%;
   }
-  .about__card {
+  .about__head {
+    width: 100%;
+  }
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero__intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .profile-card {
     width: min(410px, 100%);
+    min-height: 360px;
   }
   .footer__top {
     flex-wrap: wrap;

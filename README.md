@@ -23,8 +23,9 @@ npm run lint
 | Colores, tipografías y estilos | `src/index.css` (variables en `:root`) |
 | Íconos | `public/icons/*.svg` |
 | Tu CV descargable | guarda el archivo como `public/cv.pdf` |
+| Tu foto del inicio | guárdala en `public/foto.jpg` y pon `photo: '/foto.jpg'` en `src/data/portfolio.ts` |
 
-Los enlaces de repositorio de cada proyecto (`repoUrl`) y la "Otra red" están vacíos a propósito: rellénalos en `src/data/portfolio.ts` y se activan solos.
+Un proyecto con `repoUrl` vacío muestra "Repositorio privado"; una red con `url` vacío no aparece. El orden de `projects` es el orden en la página.
 
 ## Despliegue en Vercel
 

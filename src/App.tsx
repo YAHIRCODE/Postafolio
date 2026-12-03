@@ -1,9 +1,9 @@
 import { Hero } from './sections/Hero'
 import { Projects } from './sections/Projects'
-import { Frontend } from './sections/Frontend'
-import { Backend } from './sections/Backend'
-import { Platforms } from './sections/Platforms'
 import { Skills } from './sections/Skills'
+import { Backend } from './sections/Backend'
+import { Frontend } from './sections/Frontend'
+import { Platforms } from './sections/Platforms'
 import { Process } from './sections/Process'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
@@ -15,10 +15,10 @@ export default function App() {
       <Hero />
       <main>
         <Projects />
-        <Frontend />
-        <Backend />
-        <Platforms />
         <Skills />
+        <Backend />
+        <Frontend />
+        <Platforms />
         <Process />
         <About />
         <Contact />
