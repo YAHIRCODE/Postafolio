@@ -543,6 +543,14 @@ a[aria-disabled='true'] {
 a.project__link:hover {
   color: var(--blue);
 }
+.project__links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.project__link--demo {
+  color: var(--blue);
+}
 .project__link--muted {
   font-weight: 400;
   color: var(--muted);

@@ -103,14 +103,22 @@ function ProjectCard({ project }: { project: Project }) {
           <Tag key={t}>{t}</Tag>
         ))}
       </div>
-      {project.repoUrl ? (
-        <a className="project__link" href={project.repoUrl} target="_blank" rel="noreferrer">
-          {project.repoUrl.replace(/^https:\/\/(www\.)?/, '')}
-          <Icon name="arrow-up-right-dark" size={20} />
-        </a>
-      ) : (
-        <p className="project__link project__link--muted">Repositorio privado</p>
-      )}
+      <div className="project__links">
+        {project.demoUrl && (
+          <a className="project__link project__link--demo" href={project.demoUrl} target="_blank" rel="noreferrer">
+            Ver sitio en línea
+            <Icon name="arrow-up-right-dark" size={20} />
+          </a>
+        )}
+        {project.repoUrl ? (
+          <a className="project__link" href={project.repoUrl} target="_blank" rel="noreferrer">
+            {project.repoUrl.replace(/^https:\/\/(www\.)?/, '')}
+            <Icon name="arrow-up-right-dark" size={20} />
+          </a>
+        ) : (
+          <p className="project__link project__link--muted">Repositorio privado</p>
+        )}
+      </div>
     </article>
   )
 }

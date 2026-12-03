@@ -33,6 +33,8 @@ export type Project = {
   stack: string[]
   /** Vacío = no se muestra enlace (p. ej. repositorio privado). */
   repoUrl: string
+  /** Sitio en línea del proyecto (opcional). */
+  demoUrl?: string
   preview: 'api' | 'dashboard' | 'geo'
 }
 
@@ -60,9 +62,10 @@ export const projects: Project[] = [
     category: 'PEDIDOS Y REPARTO · EN EQUIPO',
     name: 'EasyLunch',
     description:
-      'Plataforma de pedidos de comida para empresas con rutas de reparto por zonas. Hice el backend (API en Laravel con PostGIS), el panel web y el despliegue con Docker.',
+      'Comida de la semana para empresas en Guadalajara: comedores certificados cocinan y la plataforma organiza pedidos y rutas de reparto por zonas. Hice el backend (API en Laravel con PostGIS), el sitio web y el despliegue.',
     stack: ['Laravel', 'PostgreSQL', 'PostGIS', 'Next.js', 'Docker'],
     repoUrl: 'https://github.com/YAHIRCODE/EasyFood-Project',
+    demoUrl: 'https://easyfood-project-frontend-reference.vercel.app/',
     preview: 'geo',
   },
 ]
