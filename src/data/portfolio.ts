@@ -77,6 +77,8 @@ export const projects: Project[] = [
       'Sistema web para saber en qué está trabajando el personal en campo y registrar sus reportes. Lo hice con un compañero durante mi estadía profesional: 11 semanas, en remoto, de mayo a agosto de 2025.',
     stack: ['NestJS', 'TypeScript', 'MySQL', 'React'],
     repoUrl: '',
+    demoUrl: 'https://dipag-consultores.vercel.app/',
+    note: 'Demo en línea con datos de ejemplo.',
     preview: 'dashboard',
   },
 ]
