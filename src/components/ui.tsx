@@ -13,8 +13,47 @@ export function SectionIndex({ children, tone = 'light' }: { children: ReactNode
   )
 }
 
+// Logos de Simple Icons (CC0) guardados en public/logos/. La clave es la palabra que aparece en el texto.
+const LOGOS: Record<string, string> = {
+  laravel: 'laravel',
+  php: 'php',
+  mysql: 'mysql',
+  postgresql: 'postgresql',
+  react: 'react',
+  tailwind: 'tailwindcss',
+  docker: 'docker',
+  nestjs: 'nestjs',
+  typescript: 'typescript',
+  nginx: 'nginx',
+  digitalocean: 'digitalocean',
+  git: 'git',
+  linux: 'linux',
+  vite: 'vite',
+  kotlin: 'kotlin',
+  android: 'android',
+}
+
+/** Logos de las tecnologías que se mencionan en `text` (p. ej. "Laravel / PHP" → Laravel y PHP). */
+export function TechLogos({ text, size = 16 }: { text: string; size?: number }) {
+  const words = text.toLowerCase().split(/[^a-z]+/)
+  const found = words.filter((w) => LOGOS[w]).map((w) => LOGOS[w])
+  if (!found.length) return null
+  return (
+    <span className="tech-logos" aria-hidden="true">
+      {found.map((l) => (
+        <img key={l} src={`/logos/${l}.svg`} width={size} height={size} alt="" />
+      ))}
+    </span>
+  )
+}
+
 export function Tag({ children, tone = 'light' }: { children: ReactNode; tone?: 'light' | 'dark' }) {
-  return <span className={`tag tag--${tone}`}>{children}</span>
+  return (
+    <span className={`tag tag--${tone}`}>
+      {typeof children === 'string' && <TechLogos text={children} size={14} />}
+      {children}
+    </span>
+  )
 }
 
 export function BrowserBar({ address }: { address: string }) {

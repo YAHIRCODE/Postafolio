@@ -13,16 +13,17 @@ export function About() {
 
       <div className="about__body">
         <p className="about__text">
-          Soy {profile.name} y me enfoco en desarrollar sistemas de gestión a medida para negocios. Me interesa
-          construir soluciones que combinen backend, frontend y experiencias móviles.
+          Soy {profile.name}, tengo 23 años y estudio Ingeniería en Desarrollo y Gestión de Software en la UTJ.
+          Termino en abril de 2027. Lo que más he hecho es backend con Laravel: APIs, lógica de negocio y bases de
+          datos. En frontend trabajo con React, aunque ahí todavía me siento menos fuerte.
         </p>
         <p className="about__text">
-          Estoy disponible para una estadía profesional de enero a abril de 2027, tiempo completo, en Guadalajara o
-          modalidad híbrida. Busco proyectos donde pueda aplicar mis habilidades y seguir creciendo.
+          Busco una estadía de enero a abril de 2027, tiempo completo, en Guadalajara o en modalidad híbrida, y mi
+          primer trabajo como desarrollador.
         </p>
         <ul className="about__values">
           <li>↗ Curiosidad</li>
-          <li>↗ Código claro</li>
+          <li>↗ Atención al detalle</li>
           <li>↗ Comunicación</li>
         </ul>
       </div>

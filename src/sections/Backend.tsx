@@ -1,9 +1,23 @@
 import { Icon, SectionIndex, Tag } from '../components/ui'
 
 const capabilities = [
-  { name: 'APIs y lógica de negocio', text: 'Servicios REST, validación de datos y documentación.' },
-  { name: 'Datos bien estructurados', text: 'Modelado relacional, consultas y persistencia.' },
-  { name: 'Acceso y calidad', text: 'Autenticación, roles y pruebas de funcionalidades.' },
+  {
+    name: 'APIs y acceso',
+    text: 'API REST en Laravel con Sanctum (tokens Bearer), roles y permisos.',
+  },
+  {
+    name: 'Lógica de negocio',
+    text: 'Ventas con transacciones y bloqueo de filas (lockForUpdate), inventario, cancelaciones sin duplicar stock, corte de caja, deudas de clientes y proveedores, y reparto de pagos por línea cuidando el redondeo.',
+  },
+  { name: 'Datos y reportes', text: 'MySQL y PostgreSQL. Reportes en PDF y Excel.' },
+  {
+    name: 'Despliegue',
+    text: 'Docker, Nginx y PostgreSQL en un droplet propio de DigitalOcean. Resolví una caída de producción rastreando los logs hasta el orden de arranque del servicio.',
+  },
+  {
+    name: 'Revisión de seguridad',
+    text: 'Análisis con OWASP ZAP aplicado a mi sistema Abarrotes Katy, en un curso de la universidad: revisé 15 alertas.',
+  },
 ]
 
 const flow = [
@@ -29,10 +43,7 @@ export function Backend() {
       <div className="split">
         <div className="backend__focus">
           <h2 className="h2 h2--lg">Prácticas de backend</h2>
-          <p className="backend__intro">
-            Me enfoco en construir sistemas de gestión a medida para negocios, combinando backend, frontend y
-            experiencias móviles.
-          </p>
+          <p className="backend__intro">Es la parte en la que soy más fuerte. Esto es lo que ya he hecho en proyectos:</p>
           <ol className="capabilities">
             {capabilities.map((c, i) => (
               <li key={c.name}>

@@ -94,10 +94,11 @@ function ProjectCard({ project }: { project: Project }) {
       <Preview />
       <div className="project__meta">
         <span className="project__category">{project.category}</span>
-        <span className="project__kind">PROYECTO REAL</span>
+        <span className="project__kind">{project.kind}</span>
       </div>
       <h3 className="project__name">{project.name}</h3>
       <p className="project__desc">{project.description}</p>
+      {project.note && <p className="project__note">{project.note}</p>}
       <div className="tags">
         {project.stack.map((t) => (
           <Tag key={t}>{t}</Tag>
@@ -130,7 +131,7 @@ export function Projects() {
       <div className="section__intro">
         <h2 className="h2">Proyectos destacados</h2>
         <p className="section__note section__note--sm">
-          Sistemas reales que he construido o en los que participé, del backend a la app móvil.
+          Demos en línea y proyectos en los que he trabajado. Las demos usan datos de ejemplo.
         </p>
       </div>
       <div className="projects">

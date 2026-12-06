@@ -35,7 +35,8 @@ export function Hero() {
         <div className="hero__text">
         <SectionIndex tone="dark">{profile.role}</SectionIndex>
         <h1 className="hero__title">
-          <span className="hero__mono">Developer Software</span>
+          <span className="hero__mono">{profile.title}</span>
+          <span className="hero__focus">{profile.focus}</span>
           <span className="hero__name">{profile.shortName}</span>
         </h1>
         <p className="hero__lead">{profile.intro}</p>

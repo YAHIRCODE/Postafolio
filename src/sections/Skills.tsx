@@ -1,5 +1,5 @@
 import { skills } from '../data/portfolio'
-import { SectionIndex } from '../components/ui'
+import { SectionIndex, TechLogos } from '../components/ui'
 
 export function Skills() {
   return (
@@ -10,7 +10,7 @@ export function Skills() {
           <h2 className="h2 h2--sm">Skills</h2>
         </div>
         <p className="section__note section__note--sm section__note--narrow">
-          Stack real utilizado en proyectos y desarrollo.
+          Lo que he usado en mis proyectos.
         </p>
       </div>
       <div className="columns">
@@ -22,7 +22,10 @@ export function Skills() {
             </div>
             <ul className="column__list">
               {s.items.map((it) => (
-                <li key={it}>{it}</li>
+                <li key={it}>
+                  <TechLogos text={it} size={18} />
+                  {it}
+                </li>
               ))}
             </ul>
           </div>

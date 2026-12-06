@@ -93,7 +93,7 @@ export function Platforms() {
           </article>
         ))}
       </div>
-      <p className="mono-note">Vistas de ejemplo · El alcance y la plataforma se definen según cada proyecto.</p>
+      <p className="mono-note">Ejemplos de diseño, no son proyectos míos · El alcance y la plataforma se definen según cada proyecto.</p>
     </section>
   )
 }

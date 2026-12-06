@@ -3,7 +3,6 @@ import { BrowserBar, Icon, SectionIndex } from '../components/ui'
 const principles = [
   { icon: 'panels-top-left', label: 'Componentes reutilizables' },
   { icon: 'smartphone-sm', label: 'Diseño responsive' },
-  { icon: 'accessibility', label: 'Semántica y accesibilidad' },
 ]
 
 export function Frontend() {
@@ -17,7 +16,7 @@ export function Frontend() {
       <div className="split split--center">
         <div className="showcase" aria-hidden="true">
           <div className="showcase__note">
-            <span>ÓRBITA / INTERFAZ DE EJEMPLO</span>
+            <span>EJEMPLO DE DISEÑO · NO ES UN PROYECTO</span>
             <span>DESKTOP ↔ MÓVIL</span>
           </div>
           <div className="mock-app mock-app--lg">
@@ -71,8 +70,8 @@ export function Frontend() {
             que se usan.
           </h2>
           <p className="focus__text">
-            Diseño y construyo interfaces pensadas para usarse en distintos dispositivos: paneles web, aplicaciones móviles y
-            experiencias conectadas a datos.
+            Hago interfaces con React, Vite y Tailwind conectadas a mi propio backend. Ahora estoy construyendo el
+            frontend de la v2 de Abarrotes Katy.
           </p>
           <ul className="principles">
             {principles.map((p) => (
