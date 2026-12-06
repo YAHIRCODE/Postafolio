@@ -54,7 +54,8 @@ export const projects: Project[] = [
       'Sistema para una tienda de abarrotes familiar: ventas, inventario, cancelaciones sin duplicar stock, corte de caja, deudas de clientes y proveedores, y reportes en PDF y Excel. Yo hice el backend en Laravel; el frontend de la v1 lo hizo sobre todo mi compañero Javier y la v2 la estoy construyendo yo.',
     stack: ['Laravel', 'PHP', 'MySQL', 'React', 'Tailwind', 'Kotlin'],
     repoUrl: 'https://github.com/YAHIRCODE/grocery_store_v2',
-    note: 'Demo en línea con datos de ejemplo. Hoy está apagada.',
+    demoUrl: 'https://abarrotes2.yahirdev.dev/',
+    note: 'Demo en línea con datos de ejemplo.',
     preview: 'api',
   },
   {
