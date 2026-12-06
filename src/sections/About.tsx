@@ -14,7 +14,7 @@ export function About() {
       <div className="about__body">
         <p className="about__text">
           Soy {profile.name}, tengo 23 años y estudio Ingeniería en Desarrollo y Gestión de Software en la UTJ.
-          Termino en abril de 2027. Lo que más he hecho es backend con Laravel: APIs, lógica de negocio y bases de
+          Lo que más he hecho es backend con Laravel: APIs, lógica de negocio y bases de
           datos. En frontend trabajo con React, aunque ahí todavía me siento menos fuerte.
         </p>
         <p className="about__text">

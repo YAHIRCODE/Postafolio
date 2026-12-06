@@ -13,7 +13,7 @@ export const profile = {
   /** Pon tu foto en public/ (p. ej. public/foto.jpg) y escribe aquí '/foto.jpg'. Vacío = se muestran las iniciales. */
   photo: '',
   intro:
-    'Tengo 23 años, vivo en Guadalajara y estudio Ingeniería en Desarrollo y Gestión de Software en la UTJ (egreso en abril de 2027). Hago sistemas para negocios con Laravel y React, y soy más fuerte en backend que en frontend. Busco una estadía de enero a abril de 2027 y mi primer trabajo como desarrollador.',
+    'Tengo 23 años, vivo en Guadalajara y estudio Ingeniería en Desarrollo y Gestión de Software en la UTJ. Hago sistemas para negocios con Laravel y React, y soy más fuerte en backend que en frontend. Busco una estadía de enero a abril de 2027 y mi primer trabajo como desarrollador.',
 }
 
 export const socials = [
