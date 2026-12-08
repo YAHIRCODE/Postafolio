@@ -42,6 +42,8 @@ export type Project = {
   /** Aviso corto bajo la descripción (opcional). */
   note?: string
   preview: 'api' | 'dashboard' | 'geo'
+  /** Video corto que sustituye la vista previa (opcional). Archivos en public/videos/. */
+  video?: { src: string; poster: string; label: string }
 }
 
 // El orden de esta lista es el orden en la página.
@@ -68,6 +70,11 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/YAHIRCODE/EasyFood-Project',
     demoUrl: 'https://easyfood-project-frontend-reference.vercel.app/',
     preview: 'geo',
+    video: {
+      src: '/videos/easylunch-movil.mp4',
+      poster: '/videos/easylunch-movil.jpg',
+      label: 'Recorrido de la app móvil de EasyLunch: cliente, empleado y repartidor',
+    },
   },
   {
     category: 'TÉCNICOS EN CAMPO · EN EQUIPO',

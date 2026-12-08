@@ -464,6 +464,36 @@ a[aria-disabled='true'] {
 .preview--blue {
   background: var(--blue);
 }
+.preview--video {
+  position: relative;
+  padding: 0;
+  background: #0d1424; /* mismo fondo que el video */
+}
+.preview__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.preview__expand {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(13 20 36 / 0.8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.preview__expand:hover,
+.preview__expand:focus-visible {
+  background: rgb(13 20 36 / 0.95);
+}
 .preview--blue .console__file,
 .preview--blue .console__request,
 .preview--blue .console__status {

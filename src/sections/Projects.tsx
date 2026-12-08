@@ -87,11 +87,37 @@ function DashboardPreview() {
 
 const previews = { api: ApiPreview, dashboard: DashboardPreview, geo: GeoPreview }
 
+const prefersReducedMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function VideoPreview({ video }: { video: NonNullable<Project['video']> }) {
+  return (
+    <div className="preview preview--video">
+      <video
+        className="preview__video"
+        src={video.src}
+        poster={video.poster}
+        aria-label={video.label}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        autoPlay={!prefersReducedMotion}
+        controls={prefersReducedMotion}
+      />
+      <a className="preview__expand" href={video.src} target="_blank" rel="noreferrer">
+        Ver en grande
+        <Icon name="arrow-up-right-light" size={16} />
+      </a>
+    </div>
+  )
+}
+
 function ProjectCard({ project }: { project: Project }) {
   const Preview = previews[project.preview]
   return (
     <article className="project">
-      <Preview />
+      {project.video ? <VideoPreview video={project.video} /> : <Preview />}
       <div className="project__meta">
         <span className="project__category">{project.category}</span>
         <span className="project__kind">{project.kind}</span>
