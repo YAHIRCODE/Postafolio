@@ -41,9 +41,7 @@ export type Project = {
   demoUrl?: string
   /** Aviso corto bajo la descripción (opcional). */
   note?: string
-  preview: 'api' | 'dashboard' | 'geo'
-  /** Video corto que sustituye la vista previa (opcional). Archivos en public/videos/. */
-  video?: { src: string; poster: string; label: string }
+  preview: 'store' | 'dashboard' | 'easylunch'
 }
 
 // El orden de esta lista es el orden en la página.
@@ -58,7 +56,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/YAHIRCODE/grocery_store_v2',
     demoUrl: 'https://abarrotes2.yahirdev.dev/',
     note: 'Demo en línea con datos de ejemplo.',
-    preview: 'api',
+    preview: 'store',
   },
   {
     category: 'COMIDA PROGRAMADA · EN EQUIPO',
@@ -69,12 +67,7 @@ export const projects: Project[] = [
     stack: ['Laravel', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/YAHIRCODE/EasyFood-Project',
     demoUrl: 'https://easyfood-project-frontend-reference.vercel.app/',
-    preview: 'geo',
-    video: {
-      src: '/videos/easylunch-movil.mp4',
-      poster: '/videos/easylunch-movil.jpg',
-      label: 'Recorrido de la app móvil de EasyLunch: cliente, empleado y repartidor',
-    },
+    preview: 'easylunch',
   },
   {
     category: 'TÉCNICOS EN CAMPO · EN EQUIPO',
@@ -90,6 +83,22 @@ export const projects: Project[] = [
   },
 ]
 
+// Videos de apps móviles (sección Web + móvil). Archivos en public/videos/.
+export const mobileDemos = [
+  {
+    name: 'Abarrotes Katy',
+    src: '/videos/abarrotes-katy-movil.mp4',
+    poster: '/videos/abarrotes-katy-movil.jpg',
+    label: 'Recorrido de la app Android de Abarrotes Katy: administrador, cajero y almacén',
+  },
+  {
+    name: 'EasyLunch',
+    src: '/videos/easylunch-movil.mp4',
+    poster: '/videos/easylunch-movil.jpg',
+    label: 'Recorrido de la app móvil de EasyLunch: cliente, empleado y repartidor',
+  },
+]
+
 export const skills = [
   { group: 'Backend', items: ['Laravel / PHP', 'API REST con Sanctum', 'NestJS / TypeScript'] },
   { group: 'Datos', items: ['MySQL', 'PostgreSQL', 'Reportes PDF y Excel'] },
@@ -102,4 +111,32 @@ export const process = [
   { name: 'Definimos', text: 'Acordar funcionalidades, plataforma y entregables antes de escribir código.' },
   { name: 'Construimos', text: 'Desarrollar por etapas, conectar las piezas y compartir avances para revisar.' },
   { name: 'Revisamos', text: 'Probar los flujos a mano, ajustar detalles y dejar todo listo para usarse.' },
+]
+
+// Capturas de paneles web (sección Web + móvil). Archivos en public/images/, 1400x761.
+export const webPanels = [
+  {
+    name: 'Abarrotes Katy',
+    address: 'abarrotes katy / resumen',
+    src: '/images/abarrotes-panel.jpg',
+    width: 1400,
+    height: 761,
+    alt: 'Resumen de Abarrotes Katy: ventas del día, tickets, ganancia bruta y ventas de los últimos 7 días',
+  },
+  {
+    name: 'EasyLunch',
+    address: 'easylunch / admin',
+    src: '/images/easylunch-panel.jpg',
+    width: 1400,
+    height: 761,
+    alt: 'Dashboard de administración de EasyLunch: contratos por vencer, entregas, pedidos activos e ingresos de la semana',
+  },
+  {
+    name: 'Dipag',
+    address: 'dipag / panel',
+    src: '/images/dipag-panel.jpg',
+    width: 1400,
+    height: 761,
+    alt: 'Panel principal de Dipag: folios del día por estado y por centro de trabajo, y últimos folios capturados',
+  },
 ]

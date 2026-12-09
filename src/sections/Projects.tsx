@@ -1,44 +1,31 @@
 import { projects, type Project } from '../data/portfolio'
 import { BrowserBar, Icon, SectionIndex, Tag } from '../components/ui'
 
-function ApiPreview() {
+function StorePreview() {
   return (
-    <div className="preview preview--dark" aria-hidden="true">
-      <div className="console">
-        <div className="console__file">
-          <span>abarrotes-katy.http</span>
-          <span className="console__status">200 OK</span>
-        </div>
-        <hr className="console__sep" />
-        <p className="console__request">GET /api/ventas/diarias</p>
-        <pre className="console__json">{`{
-  "tienda": "Abarrotes Katy",
-  "ventas": 142,
-  "inventario": "actualizado",
-  "corte": "listo"
-}`}</pre>
+    <div className="preview preview--split">
+      <div className="split__screen">
+        <img
+          src="/images/abarrotes-login.png"
+          alt="Pantalla de inicio de sesión del sistema Abarrotes Katy"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
+      <img className="split__photo" src="/images/abarrotes-tienda.jpg" alt="" loading="lazy" decoding="async" />
     </div>
   )
 }
 
-function GeoPreview() {
+function EasyLunchPreview() {
   return (
-    <div className="preview preview--blue" aria-hidden="true">
-      <div className="console">
-        <div className="console__file">
-          <span>easylunch / api v1</span>
-          <span className="console__status">200 OK</span>
-        </div>
-        <hr className="console__sep" />
-        <p className="console__request">GET /api/v1/rutas/hoy</p>
-        <pre className="console__json">{`{
-  "zona": "Norte",
-  "pedidos": 24,
-  "paradas": 6,
-  "estado": "en curso"
-}`}</pre>
-      </div>
+    <div className="preview preview--shot">
+      <img
+        src="/images/easylunch-inicio.jpg"
+        alt="Página de inicio de EasyLunch: Tu comida de la semana, resuelta"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   )
 }
@@ -85,39 +72,13 @@ function DashboardPreview() {
   )
 }
 
-const previews = { api: ApiPreview, dashboard: DashboardPreview, geo: GeoPreview }
-
-const prefersReducedMotion =
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-function VideoPreview({ video }: { video: NonNullable<Project['video']> }) {
-  return (
-    <div className="preview preview--video">
-      <video
-        className="preview__video"
-        src={video.src}
-        poster={video.poster}
-        aria-label={video.label}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        autoPlay={!prefersReducedMotion}
-        controls={prefersReducedMotion}
-      />
-      <a className="preview__expand" href={video.src} target="_blank" rel="noreferrer">
-        Ver en grande
-        <Icon name="arrow-up-right-light" size={16} />
-      </a>
-    </div>
-  )
-}
+const previews = { store: StorePreview, dashboard: DashboardPreview, easylunch: EasyLunchPreview }
 
 function ProjectCard({ project }: { project: Project }) {
   const Preview = previews[project.preview]
   return (
     <article className="project">
-      {project.video ? <VideoPreview video={project.video} /> : <Preview />}
+      <Preview />
       <div className="project__meta">
         <span className="project__category">{project.category}</span>
         <span className="project__kind">{project.kind}</span>

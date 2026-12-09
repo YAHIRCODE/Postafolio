@@ -1,40 +1,84 @@
-import { Icon, SectionIndex, Tag } from '../components/ui'
+import { useState } from 'react'
+import { BrowserBar, Icon, SectionIndex, Tag } from '../components/ui'
+import { mobileDemos, webPanels } from '../data/portfolio'
 
-const days = [
-  ['L', '12'],
-  ['M', '13'],
-  ['X', '14'],
-  ['J', '15'],
-  ['V', '16'],
-]
-const activities = [
-  ['9:00', 'Planificar proyecto'],
-  ['11:00', 'Revisar una idea'],
-  ['13:00', 'Tiempo de estudio'],
-]
+const prefersReducedMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function AgendaScreen() {
+function MobileDemos() {
+  const [active, setActive] = useState(0)
+  const demo = mobileDemos[active]
   return (
-    <div className="agenda__screen">
-      <div className="agenda__brand">
-        <strong>agenda.</strong>
-        <span className="agenda__profile" />
-      </div>
-      <p className="agenda__date">Tu día, organizado.</p>
-      <div className="agenda__week">
-        {days.map(([d, n]) => (
-          <div key={d} className={`agenda__day${d === 'M' ? ' is-active' : ''}`}>
-            <span>{d}</span>
-            <span>{n}</span>
-          </div>
+    <div className="demos">
+      <div className="demos__tabs" role="tablist" aria-label="Apps móviles">
+        {mobileDemos.map((d, i) => (
+          <button
+            key={d.name}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            className={`demos__tab${i === active ? ' is-active' : ''}`}
+            onClick={() => setActive(i)}
+          >
+            {d.name}
+          </button>
         ))}
       </div>
-      {activities.map(([h, name]) => (
-        <div key={h} className="agenda__activity">
-          <span>{h}</span>
-          <span>{name}</span>
-        </div>
-      ))}
+      <div className="demos__player">
+        <video
+          key={demo.src}
+          className="demos__video"
+          src={demo.src}
+          poster={demo.poster}
+          aria-label={demo.label}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          autoPlay={!prefersReducedMotion}
+          controls={prefersReducedMotion}
+        />
+        <a className="demos__expand" href={demo.src} target="_blank" rel="noreferrer">
+          Ver en grande
+          <Icon name="arrow-up-right-light" size={16} />
+        </a>
+      </div>
+    </div>
+  )
+}
+
+function WebPanels() {
+  const [active, setActive] = useState(0)
+  const panel = webPanels[active]
+  return (
+    <div className="demos">
+      <div className="demos__tabs" role="tablist" aria-label="Paneles web">
+        {webPanels.map((p, i) => (
+          <button
+            key={p.name}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            className={`demos__tab${i === active ? ' is-active' : ''}`}
+            onClick={() => setActive(i)}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <div className="shot">
+        <BrowserBar address={panel.address} />
+        <img
+          key={panel.src}
+          className="shot__img"
+          src={panel.src}
+          width={panel.width}
+          height={panel.height}
+          alt={panel.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   )
 }
@@ -75,7 +119,7 @@ export function Platforms() {
       </div>
       <div className="platforms">
         {platforms.map((p) => (
-          <article key={p.title} className="platform">
+          <article key={p.title} className={`platform platform--${p.device}`}>
             <div className="platform__content">
               <Icon name={p.icon} size={28} />
               <h3 className="platform__title">{p.title}</h3>
@@ -87,13 +131,11 @@ export function Platforms() {
               </ul>
               <Tag>{p.tag}</Tag>
             </div>
-            <div className={`agenda agenda--${p.device}`} aria-hidden="true">
-              <AgendaScreen />
-            </div>
+            {p.device === 'phone' ? <MobileDemos /> : <WebPanels />}
           </article>
         ))}
       </div>
-      <p className="mono-note">Ejemplos de diseño, no son proyectos míos · El alcance y la plataforma se definen según cada proyecto.</p>
+      <p className="mono-note">Las capturas y los videos usan datos de ejemplo · El alcance y la plataforma se definen según cada proyecto.</p>
     </section>
   )
 }
