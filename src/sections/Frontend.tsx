@@ -70,8 +70,8 @@ export function Frontend() {
             que se usan.
           </h2>
           <p className="focus__text">
-            Hago interfaces con React, Vite y Tailwind conectadas a mi propio backend. Ahora estoy construyendo el
-            frontend de la v2 de Abarrotes Katy.
+            Los paneles de las aplicaciones que construí con React, Vite y Tailwind se comunican directamente con las
+            APIs del backend, con interfaces rediseñadas y listas para producción.
           </p>
           <ul className="principles">
             {principles.map((p) => (

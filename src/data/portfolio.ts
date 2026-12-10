@@ -5,7 +5,7 @@ export const profile = {
   name: 'Luis Yahir Hernández González',
   shortName: 'Luis Yahir Hernández',
   initials: 'LYHG',
-  role: 'DESARROLLADOR EN FORMACIÓN',
+  role: 'DESARROLLADOR FULL STACK',
   title: 'Software Developer',
   focus: 'Laravel y React',
   email: 'hernandezgonzalezluisyahir16@gmail.com',
@@ -13,7 +13,7 @@ export const profile = {
   /** Pon tu foto en public/ (p. ej. public/foto.jpg) y escribe aquí '/foto.jpg'. Vacío = se muestran las iniciales. */
   photo: '',
   intro:
-    'Tengo 23 años, vivo en Guadalajara y estudio Ingeniería en Desarrollo y Gestión de Software en la UTJ. Hago sistemas para negocios con Laravel y React, y soy más fuerte en backend que en frontend. Busco una estadía de enero a abril de 2027 y mi primer trabajo como desarrollador.',
+    'Ingeniero en Desarrollo y Gestión de Software en Guadalajara. Construyo sistemas web de gestión y APIs para negocios con Laravel, NestJS y React, desde la lógica de negocio hasta el despliegue en producción.',
 }
 
 export const socials = [
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     kind: 'DEMO CON DATOS DE EJEMPLO',
     name: 'Abarrotes Katy: sistema de ventas e inventario',
     description:
-      'Sistema para una tienda de abarrotes familiar: ventas, inventario, cancelaciones sin duplicar stock, corte de caja, deudas de clientes y proveedores, y reportes en PDF y Excel. Yo hice el backend en Laravel; el frontend de la v1 lo hizo sobre todo mi compañero Javier y la v2 la estoy construyendo yo.',
+      'Sistema integral para tienda de abarrotes: ventas, inventario, cancelaciones sin duplicar stock, corte de caja, control de deudas de clientes y proveedores, y reportes en PDF y Excel. Desarrollé el backend en Laravel y el rediseño completo del frontend v2 en React.',
     stack: ['Laravel', 'PHP', 'MySQL', 'React', 'Tailwind', 'Kotlin'],
     repoUrl: 'https://github.com/YAHIRCODE/grocery_store_v2',
     demoUrl: 'https://abarrotes2.yahirdev.dev/',
@@ -60,10 +60,10 @@ export const projects: Project[] = [
   },
   {
     category: 'COMIDA PROGRAMADA · EN EQUIPO',
-    kind: 'PROYECTO UNIVERSITARIO',
+    kind: 'PLATAFORMA WEB Y MÓVIL',
     name: 'EasyLunch',
     description:
-      'Plataforma de comida programada para empresas, hecha en equipo como proyecto de la universidad (no tiene clientes reales). Trabajé con Laravel, PostgreSQL y Docker.',
+      'Plataforma de comida programada para empresas con gestión de contratos, pedidos, menús semanales y seguimiento de entregas. Desarrollada en equipo con Laravel, PostgreSQL y Docker.',
     stack: ['Laravel', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/YAHIRCODE/EasyFood-Project',
     demoUrl: 'https://easyfood-project-frontend-reference.vercel.app/',

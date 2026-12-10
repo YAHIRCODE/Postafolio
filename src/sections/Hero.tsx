@@ -69,7 +69,7 @@ export function Hero() {
           )}
           <div className="profile-card__profile">
             <p className="profile-card__name">{profile.name}</p>
-            <span className="profile-card__role">EN FORMACIÓN</span>
+            <span className="profile-card__role">FULL STACK DEV</span>
           </div>
         </figure>
       </div>

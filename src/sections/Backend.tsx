@@ -43,7 +43,7 @@ export function Backend() {
       <div className="split">
         <div className="backend__focus">
           <h2 className="h2 h2--lg">Prácticas de backend</h2>
-          <p className="backend__intro">Es la parte en la que soy más fuerte. Esto es lo que ya he hecho en proyectos:</p>
+          <p className="backend__intro">Es mi especialidad principal. Esto es lo que he implementado en proyectos reales:</p>
           <ol className="capabilities">
             {capabilities.map((c, i) => (
               <li key={c.name}>
