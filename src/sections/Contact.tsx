@@ -11,14 +11,14 @@ export function Contact() {
       <div className="contact__grid">
         <div className="contact__invite">
           <h2 className="contact__title">
-            ¿Qué te gustaría
+            ¿Trabajamos
             <br />
-            construir?
+            juntos?
           </h2>
           <p className="contact__text">
-            Cuéntame tu idea, qué necesitas y en qué etapa estás.
+            Disponible para integrarme a equipos de desarrollo o colaborar en proyectos a medida.
             <br />
-            Podemos conversar sobre el alcance y cómo colaborar.
+            Escríbeme si buscas perfil backend o full-stack, o si tienes una idea que quieras llevar a producción.
           </p>
           <a className="contact__email" href={`mailto:${profile.email}`}>
             {profile.email}
