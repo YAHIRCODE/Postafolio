@@ -41,6 +41,8 @@ export type Project = {
   demoUrl?: string
   /** Aviso corto bajo la descripción (opcional). */
   note?: string
+  /** Colaborador opcional del proyecto (p. ej. app móvil). */
+  collaborator?: { label: string; url: string }
   preview: 'store' | 'dashboard' | 'easylunch'
 }
 
@@ -67,6 +69,10 @@ export const projects: Project[] = [
     stack: ['Laravel', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/YAHIRCODE/EasyFood-Project',
     demoUrl: 'https://easyfood-project-frontend-reference.vercel.app/',
+    collaborator: {
+      label: 'App móvil en colaboración con @AlbertoMezaY',
+      url: 'https://github.com/AlbertoMezaY',
+    },
     preview: 'easylunch',
   },
   {

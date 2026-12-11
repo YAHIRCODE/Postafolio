@@ -106,6 +106,12 @@ function ProjectCard({ project }: { project: Project }) {
         ) : (
           <p className="project__link project__link--muted">Repositorio privado</p>
         )}
+        {project.collaborator && (
+          <a className="project__link" href={project.collaborator.url} target="_blank" rel="noreferrer">
+            {project.collaborator.label}
+            <Icon name="arrow-up-right-dark" size={20} />
+          </a>
+        )}
       </div>
     </article>
   )
