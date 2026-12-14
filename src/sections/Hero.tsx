@@ -45,8 +45,16 @@ export function Hero() {
             Explorar proyectos
             <Icon name="arrow-up-right-light" size={18} />
           </a>
-          <a className="button button--ghost" href={profile.cvUrl} download>
+          <a className="button button--ghost" href={profile.cvUrl} download="CV_Luis_Yahir_Hernandez.pdf">
             Descargar CV
+          </a>
+          <a
+            className="button button--ghost"
+            href={profile.cvUrlEn}
+            hrefLang="en"
+            download="CV_Luis_Yahir_Hernandez_EN.pdf"
+          >
+            CV en inglés
           </a>
           <a className="button button--ghost" href="#contacto">
             Contactar

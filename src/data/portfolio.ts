@@ -10,6 +10,7 @@ export const profile = {
   focus: 'Laravel y React',
   email: 'hernandezgonzalezluisyahir16@gmail.com',
   cvUrl: '/cv.pdf', // coloca tu CV en public/cv.pdf
+  cvUrlEn: '/cv-en.pdf', // versión en inglés: public/cv-en.pdf
   /** Pon tu foto en public/ (p. ej. public/foto.jpg) y escribe aquí '/foto.jpg'. Vacío = se muestran las iniciales. */
   photo: '',
   intro:
